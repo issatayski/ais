@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Анкета партнёра АЙС Prof</title>
+  <meta name="description" content="Анкета партнёра компании АЙС Prof: оценка сотрудничества и предложения по улучшению." />
+  <style>
+    /* ====== Базовые стили и тема (нейтральная светлая) ====== */
+    :root{
+      --bg:#f7f7f8;
+      --panel:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --accent:#0b6aa7;             /* спокойный синий акцент */
+      --accent-ink:#ffffff;
+      --danger:#dc2626;
+      --focus:#60a5fa;
+      --radius:14px;
+      --shadow:0 6px 20px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;
+      color:var(--ink); background:var(--bg); line-height:1.55;
+    }
+    .wrap{max-width:920px;margin:0 auto;padding:24px}
+    header{
+      display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap; margin:8px 0 20px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo img{height:44px; width:auto; display:block}
+    .logo-fallback{
+      height:44px; display:inline-grid; place-items:center; padding:0 14px;
+      border-radius:10px; background:#0f172a; color:#fff; font-weight:700; letter-spacing:.5px;
+    }
+    h1{
+      font-size:clamp(22px, 3.2vw, 32px); margin:0; line-height:1.2;
+    }
+    .intro{
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      padding:18px; box-shadow:var(--shadow); margin:16px 0 22px;
+    }
+    .bullets{
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      padding:18px; box-shadow:var(--shadow); margin:0 0 24px;
+    }
+    .bullets h2{
+      margin:0 0 10px; font-size:clamp(18px,2.6vw,22px);
+    }
+    .bullets ul{margin:10px 0 0 22px; padding:0}
+    .bullets li{margin:8px 0}
+
+    /* ====== Форма ====== */
+    form{
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      box-shadow:var(--shadow); padding:18px;
+    }
+    .legend{color:var(--muted); margin:-4px 0 16px}
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+    }
+    .full{grid-column:1 / -1}
+    @media (max-width:720px){
+      .grid{grid-template-columns:1fr}
+    }
+    label{display:block; font-weight:600; margin:0 0 6px}
+    .req::after{content:" *"; color:var(--danger); font-weight:700}
+    input, select, textarea{
+      width:100%; padding:12px 12px; border-radius:10px; border:1px solid var(--line); background:#fff;
+      font:inherit; outline:none; transition:border .2s, box-shadow .2s, background .2s;
+      min-height:44px;
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color:var(--focus);
+      box-shadow:0 0 0 3px rgba(96,165,250,.25);
+      background:#fff;
+    }
+    input[disabled], button[disabled]{opacity:.6; cursor:not-allowed}
+    .hint{color:var(--muted); font-size:.92rem; margin-top:6px}
+    .error{color:var(--danger); font-size:.92rem; margin-top:6px; min-height:1.1em}
+
+    .inline{
+      display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+    }
+    .radio{
+      display:flex; gap:10px; align-items:center;
+      padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fafafa;
+    }
+    .agree{
+      display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px dashed var(--line); border-radius:10px; background:#fcfcfc;
+    }
+    .agree input{min-height:auto}
+
+    /* ====== Кнопка отправки и спиннер ====== */
+    .actions{margin-top:8px; display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+    button[type="submit"]{
+      appearance:none; border:none; border-radius:12px; padding:12px 18px; font-weight:700;
+      background:var(--accent); color:var(--accent-ink); cursor:pointer; min-height:44px;
+      display:inline-flex; align-items:center; gap:10px; transition:transform .05s ease, filter .2s;
+    }
+    button[type="submit"]:hover{filter:brightness(1.05)}
+    button[type="submit"]:active{transform:translateY(1px)}
+    .spinner{
+      width:18px; height:18px; border-radius:999px; border:2px solid rgba(255,255,255,.45);
+      border-top-color:#fff; animation:spin .8s linear infinite; display:none;
+    }
+    .sending .spinner{display:inline-block}
+    .sending .btn-text{opacity:.85}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* ====== Модальные окна ====== */
+    .modal{
+      position:fixed; inset:0; background:rgba(15,23,42,.48);
+      display:none; place-items:center; padding:20px; z-index:50;
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      max-width:520px; width:100%; background:#fff; border-radius:16px; padding:22px;
+      box-shadow:0 20px 50px rgba(0,0,0,.2); text-align:center;
+    }
+    .modal h3{margin:6px 0 8px}
+    .modal p{color:var(--muted); margin:0 0 14px}
+    .modal .ok{
+      background:var(--accent); color:#fff; border:none; border-radius:12px; padding:10px 16px; font-weight:700; cursor:pointer; min-height:40px;
+    }
+
+    /* ====== Хлебные юридические крошки ====== */
+    footer{color:var(--muted); font-size:.95rem; text-align:center; margin:18px 0}
+
+    /* ====== Хонипот (скрыто) ====== */
+    .hp{position:absolute !important; left:-9999px !important; top:auto !important; width:1px; height:1px; overflow:hidden}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-label="Логотип АЙС Prof">
+        <!-- Если файла нет, отрисуется текстовый логотип. Замените путь на доступный файл img/logo-ais-prof.svg -->
+        <img src="img/logo-ais-prof.svg" alt="АЙС Prof" onerror="this.outerHTML='<span class=&quot;logo-fallback&quot;>АЙС&nbsp;Prof</span>'" />
+      </div>
+      <h1>Анкета партнёра АЙС Prof</h1>
+    </header>
+
+    <section class="intro">
+      <p><strong>Уважаемые партнёры!</strong> Спасибо за доверие и сотрудничество. Ваши ответы помогают нам вместе укреплять качество, скорость поставок и сервис. Мы гордимся нашим партнёрством и ценим ваш вклад.</p>
+    </section>
+
+    <section class="bullets" aria-labelledby="achievements">
+      <h2 id="achievements">Совместные достижения</h2>
+      <p class="legend">Ниже — ключевые результаты и преимущества, которых мы достигаем вместе с вами.</p>
+      <ul>
+        <li>Собственное производство в Казахстане — контроль качества и стабильные сроки.</li>
+        <li>Полный ассортимент: алюминиевые и гибкие рамки, с бутилом и без (8.5–19.5 мм).</li>
+        <li>Брендированная упаковка АЙС Prof — защита от подделок, премиальный вид.</li>
+        <li>Качество материалов: сплав АМц3003 (EN AW-3003), высокая адгезия, устойчивость к УФ и перепадам температур, экологичность.</li>
+        <li>Логистика: склады Алматы, Шымкент; открываем — Астана, Актобе; 1–2 дня по РК; поставки в Кыргызстан, Узбекистан, Таджикистан.</li>
+        <li>Надёжность: официальный дистрибьютор ANKOR; без рекламаций; оперативная поддержка.</li>
+        <li>Финансы: стабильные цены; гибкие условия оплат.</li>
+      </ul>
+    </section>
+
+    <form id="partner-form" novalidate>
+      <p class="legend">Поля со <span class="req"></span> звёздочкой обязательны.</p>
+
+      <div class="grid">
+        <!-- Компания -->
+        <div>
+          <label for="partner_company" class="req">Компания</label>
+          <input id="partner_company" name="partner_company" placeholder="ООО «Партнёр»" required />
+          <small class="error" id="err_partner_company"></small>
+        </div>
+        <!-- Контактное лицо -->
+        <div>
+          <label for="partner_contact" class="req">Контактное лицо</label>
+          <input id="partner_contact" name="partner_contact" placeholder="Иван Иванов" required />
+          <small class="error" id="err_partner_contact"></small>
+        </div>
+
+        <!-- Телефон -->
+        <div>
+          <label for="partner_phone" class="req">Телефон</label>
+          <input id="partner_phone" name="partner_phone" placeholder="+7 (777) 123-45-67"
+                 required pattern="^\+?[0-9\-\s\(\)]{7,20}$" inputmode="tel" />
+          <small class="hint">Формат: цифры, пробелы, скобки, дефисы, можно с +. 7–20 символов.</small>
+          <small class="error" id="err_partner_phone"></small>
+        </div>
+        <!-- Email -->
+        <div>
+          <label for="partner_email" class="req">Email</label>
+          <input id="partner_email" name="partner_email" type="email" placeholder="name@company.kz" required />
+          <small class="error" id="err_partner_email"></small>
+        </div>
+
+        <!-- Город -->
+        <div>
+          <label for="partner_city">Город</label>
+          <input id="partner_city" name="partner_city" placeholder="Алматы" />
+          <small class="error" id="err_partner_city"></small>
+        </div>
+        <!-- Регион -->
+        <div>
+          <label for="partner_region">Регион</label>
+          <input id="partner_region" name="partner_region" placeholder="Алматинская область" />
+          <small class="error" id="err_partner_region"></small>
+        </div>
+
+        <!-- Стаж сотрудничества -->
+        <div>
+          <label for="collab_years">Стаж сотрудничества (лет)</label>
+          <input id="collab_years" name="collab_years" type="number" min="0" max="50" placeholder="0" />
+          <small class="error" id="err_collab_years"></small>
+        </div>
+
+        <!-- Рейтинги -->
+        <div>
+          <label for="rating_quality">Качество продукции (1–5)</label>
+          <select id="rating_quality" name="rating_quality">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+          </select>
+          <small class="error" id="err_rating_quality"></small>
+        </div>
+
+        <div>
+          <label for="rating_logistics">Логистика и сроки (1–5)</label>
+          <select id="rating_logistics" name="rating_logistics">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+          </select>
+          <small class="error" id="err_rating_logistics"></small>
+        </div>
+
+        <div>
+          <label for="rating_sales_support">Поддержка отдела продаж (1–5)</label>
+          <select id="rating_sales_support" name="rating_sales_support">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+          </select>
+          <small class="error" id="err_rating_sales_support"></small>
+        </div>
+
+        <div>
+          <label for="rating_price">Условия и цены (1–5)</label>
+          <select id="rating_price" name="rating_price">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+          </select>
+          <small class="error" id="err_rating_price"></small>
+        </div>
+
+        <!-- Текстовые ответы -->
+        <div class="full">
+          <label for="main_advantage">Главное преимущество АЙС Prof (на ваш взгляд)</label>
+          <textarea id="main_advantage" name="main_advantage" placeholder="Что цените больше всего?"></textarea>
+          <small class="error" id="err_main_advantage"></small>
+        </div>
+
+        <div class="full">
+          <label for="areas_to_develop">Что развивать дальше?</label>
+          <textarea id="areas_to_develop" name="areas_to_develop" placeholder="Идеи по продукту, логистике, сервису..."></textarea>
+          <small class="error" id="err_areas_to_develop"></small>
+        </div>
+
+        <div class="full">
+          <label for="improvements">Что улучшить в сотрудничестве?</label>
+          <textarea id="improvements" name="improvements" placeholder="Предложения по процессам, коммуникациям, условиям..."></textarea>
+          <small class="error" id="err_improvements"></small>
+        </div>
+
+        <!-- Рекомендации -->
+        <div class="full">
+          <span class="req" aria-hidden="true" style="display:none"></span>
+          <label class="req">Готовы рекомендовать АЙС Prof другим?</label>
+          <div class="inline" role="group" aria-labelledby="recommend_group" id="recommend_group">
+            <label class="radio"><input type="radio" name="recommend_ais" value="Да" required /> Да</label>
+            <label class="radio"><input type="radio" name="recommend_ais" value="Нет" required /> Нет</label>
+          </div>
+          <small class="error" id="err_recommend_ais"></small>
+        </div>
+
+        <div class="full">
+          <label for="wishes">Ваши предложения и пожелания</label>
+          <textarea id="wishes" name="wishes" placeholder="Любые комментарии и идеи — приветствуются"></textarea>
+          <small class="error" id="err_wishes"></small>
+        </div>
+
+        <!-- Хонипот -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Ваш сайт (не заполнять)</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Согласие -->
+        <div class="full agree">
+          <input id="consent" name="consent" type="checkbox" required />
+          <label for="consent" class="req" style="font-weight:600">Согласие с обработкой персональных данных</label>
+        </div>
+
+        <div class="full">
+          <p class="hint">Отправляя форму, вы соглашаетесь на обработку персональных данных исключительно для целей улучшения качества сотрудничества с АЙС Prof.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-text">Отправить анкету</span>
+        </button>
+        <span id="clientStatus" class="hint" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <footer>© АЙС Prof. Все права защищены.</footer>
+  </div>
+
+  <!-- ====== Модальные окна ====== -->
+  <div id="modal-ok" class="modal" role="dialog" aria-modal="true" aria-labelledby="ok-title" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="ok-title">Спасибо!</h3>
+      <p>Ваша анкета отправлена. Мы свяжемся с вами при необходимости уточнений.</p>
+      <button class="ok" data-close="modal-ok">Хорошо</button>
+    </div>
+  </div>
+
+  <div id="modal-err" class="modal" role="dialog" aria-modal="true" aria-labelledby="err-title" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="err-title">Не удалось отправить</h3>
+      <p>Проверьте соединение и попробуйте ещё раз.</p>
+      <button class="ok" data-close="modal-err">Понятно</button>
+    </div>
+  </div>
+
+  <!-- ====== Единственная внешняя зависимость: EmailJS CDN ====== -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    // =============================== EmailJS ИНИЦИАЛИЗАЦИЯ ===============================
+    /*
+      1) Зарегистрируйтесь на https://www.emailjs.com/ и создайте:
+         - Email Service (получите YOUR_SERVICE_ID),
+         - Email Template (получите YOUR_TEMPLATE_ID),
+         - Public Key (YOUR_PUBLIC_KEY).
+
+      2) В шаблоне письма (Email Templates) создайте переменные с именами ИЗ СПИСКА:
+         partner_company
+         partner_contact
+         partner_phone
+         partner_email
+         partner_city
+         partner_region
+         collab_years
+         rating_quality
+         rating_logistics
+         rating_sales_support
+         rating_price
+         main_advantage
+         areas_to_develop
+         improvements
+         recommend_ais
+         wishes
+         timestamp
+
+         В теле письма используйте, например:
+         Компания: {{partner_company}}
+         Контактное лицо: {{partner_contact}}
+         Телефон: {{partner_phone}}
+         Email: {{partner_email}}
+         Город: {{partner_city}}
+         Регион: {{partner_region}}
+         Стаж сотрудничества (лет): {{collab_years}}
+         Оценка качества: {{rating_quality}}
+         Оценка логистики: {{rating_logistics}}
+         Поддержка продаж: {{rating_sales_support}}
+         Условия и цены: {{rating_price}}
+         Главное преимущество: {{main_advantage}}
+         Развивать дальше: {{areas_to_develop}}
+         Улучшения: {{improvements}}
+         Рекомендовали бы: {{recommend_ais}}
+         Пожелания: {{wishes}}
+         Время отправки: {{timestamp}}
+
+      3) Ниже замените YOUR_PUBLIC_KEY / YOUR_SERVICE_ID / YOUR_TEMPLATE_ID на ваши значения.
+    */
+    emailjs.init({ publicKey: "YOUR_PUBLIC_KEY" }); // ← Вставьте свой Public Key
+
+    // =============================== УТИЛИТЫ UI ===============================
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    const form = $('#partner-form');
+    const submitBtn = $('#submitBtn');
+    const statusEl = $('#clientStatus');
+
+    function setSending(on){
+      submitBtn.classList.toggle('sending', on);
+      submitBtn.disabled = on;
+      if(on){ statusEl.textContent = 'Отправляем анкету…'; } else { statusEl.textContent = ''; }
+    }
+
+    function openModal(id){ const m = document.getElementById(id); if(m){ m.classList.add('open'); m.setAttribute('aria-hidden','false'); } }
+    function closeModal(id){ const m = document.getElementById(id); if(m){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); } }
+    $$('[data-close]').forEach(btn=>{
+      btn.addEventListener('click', ()=> closeModal(btn.getAttribute('data-close')));
+    });
+    // Закрытие по клику на фон
+    $$('#modal-ok, #modal-err').forEach(modal=>{
+      modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(modal.id); });
+    });
+    // Esc для закрытия
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal('modal-ok'); closeModal('modal-err'); } });
+
+    // =============================== ВАЛИДАЦИЯ ===============================
+    const fields = [
+      'partner_company','partner_contact','partner_phone','partner_email',
+      'partner_city','partner_region','collab_years',
+      'rating_quality','rating_logistics','rating_sales_support','rating_price',
+      'main_advantage','areas_to_develop','improvements','wishes'
+    ];
+
+    function showError(id, msg){
+      const err = document.getElementById('err_'+id);
+      if(err){ err.textContent = msg || ''; }
+    }
+
+    function clearAllErrors(){
+      fields.forEach(id=> showError(id, ''));
+      showError('recommend_ais','');
+    }
+
+    function validate(){
+      clearAllErrors();
+      let ok = true;
+
+      const requiredIds = ['partner_company','partner_contact','partner_phone','partner_email'];
+      requiredIds.forEach(id=>{
+        const el = document.getElementById(id);
+        if(el && !el.value.trim()){
+          showError(id, 'Заполните это поле.');
+          ok = false;
+        }
+      });
+
+      const phone = $('#partner_phone');
+      if(phone && phone.value.trim()){
+        const re = /^\+?[0-9\-\s\(\)]{7,20}$/;
+        if(!re.test(phone.value.trim())){
+          showError('partner_phone','Введите корректный номер (7–20 символов, можно +, пробелы, скобки, дефисы).');
+          ok = false;
+        }
+      }
+
+      const email = $('#partner_email');
+      if(email && email.value.trim()){
+        // Нативная проверка type="email"
+        if(!email.checkValidity()){
+          showError('partner_email','Введите корректный email.');
+          ok = false;
+        }
+      }
+
+      const recommendChecked = $$('input[name="recommend_ais"]:checked').length > 0;
+      if(!recommendChecked){
+        showError('recommend_ais','Выберите вариант: Да или Нет.');
+        ok = false;
+      }
+
+      const consent = $('#consent');
+      if(!consent.checked){
+        // Доп. подсказка (кроме стандартного required)
+        alert('Для отправки необходимо согласие на обработку персональных данных.');
+        ok = false;
+      }
+
+      const honeypot = $('#website');
+      if(honeypot && honeypot.value.trim()!==''){
+        // Бот — отклоняем
+        ok = false;
+      }
+
+      return ok;
+    }
+
+    // Онлайн-подсказки: очищаем ошибку при вводе
+    fields.forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.addEventListener('input', ()=> showError(id,''));
+      el.addEventListener('blur', ()=> {
+        // Лёгкая проверка часто ошибаемых полей
+        if(id==='partner_email' && el.value && !el.checkValidity()){
+          showError(id,'Введите корректный email.');
+        }
+        if(id==='partner_phone' && el.value){
+          const re = /^\+?[0-9\-\s\(\)]{7,20}$/;
+          if(!re.test(el.value.trim())) showError(id,'Введите корректный номер.');
+        }
+      });
+    });
+
+    // =============================== ОТПРАВКА ===============================
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+
+      if(!validate()) { return; }
+
+      setSending(true);
+
+      const templateParams = {
+        partner_company: $('#partner_company').value.trim(),
+        partner_contact: $('#partner_contact').value.trim(),
+        partner_phone:   $('#partner_phone').value.trim(),
+        partner_email:   $('#partner_email').value.trim(),
+        partner_city:    $('#partner_city').value.trim(),
+        partner_region:  $('#partner_region').value.trim(),
+        collab_years:    $('#collab_years').value.trim(),
+
+        rating_quality:  $('#rating_quality').value,
+        rating_logistics:$('#rating_logistics').value,
+        rating_sales_support: $('#rating_sales_support').value,
+        rating_price:    $('#rating_price').value,
+
+        main_advantage:  $('#main_advantage').value.trim(),
+        areas_to_develop:$('#areas_to_develop').value.trim(),
+        improvements:    $('#improvements').value.trim(),
+
+        recommend_ais:   ($$('input[name="recommend_ais"]:checked')[0] || {}).value || '',
+        wishes:          $('#wishes').value.trim(),
+
+        timestamp:       new Date().toISOString() // ISO-дата/время отправки
+      };
+
+      // ЗАМЕНИТЕ на свои идентификаторы из EmailJS:
+      const SERVICE_ID = "YOUR_SERVICE_ID";
+      const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+      try{
+        await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+        openModal('modal-ok');
+        form.reset();
+      }catch(err){
+        console.error('EmailJS error:', err);
+        openModal('modal-err');
+      }finally{
+        setSending(false);
+      }
+    });
+  </script>
+</body>
+</html>
